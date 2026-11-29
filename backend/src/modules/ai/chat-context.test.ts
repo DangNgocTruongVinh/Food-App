@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
-  answerAllergyWarnings, CHAT_HISTORY_MAX_CHARS, CHAT_HISTORY_TURNS, CHAT_PANTRY_LIMIT, chatHistoryTurns, chatMealPlanContext, chatPantryContext,
-  chatProfileContext, chatSafetyContext,
+  answerAllergyWarnings, CHAT_HISTORY_MAX_CHARS, CHAT_HISTORY_TURNS, CHAT_LIBRARY_LIMIT, CHAT_PANTRY_LIMIT, chatHistoryTurns, chatLibraryContext,
+  chatMealPlanContext, chatPantryContext, chatProfileContext, chatSafetyContext,
 } from "./chat-context.js";
+import { seedRecipesAsRecords } from "../../test/seed-recipes.js";
+import { recipeFit } from "../recommendation/safety.js";
 import { vietnamDateKey } from "../../utils/vietnam-date.js";
 
 const day = (date: string, items: Array<[string, string, number, boolean]>) => ({
@@ -110,5 +112,38 @@ describe("chatHistoryTurns, chatPantryContext", () => {
   it("answerAllergyWarnings: khớp nguyên từ theo nhóm dị ứng ('cá' không khớp 'các')", () => {
     expect(answerAllergyWarnings("Các món: canh cá lóc, gỏi tôm.", ["Hải sản"])).toEqual(["cá lóc", "tôm"]);
     expect(answerAllergyWarnings("Các món rau luộc.", ["Hải sản"])).toEqual([]);
+  });
+});
+
+// Thư viện công thức gửi cho trợ lý: chỉ món an toàn với hồ sơ của chính người dùng (cùng bộ lọc safeRecipes), chỉ tên, bữa, kcal.
+describe("chatLibraryContext", () => {
+  const recipes = seedRecipesAsRecords();
+  const allergicToFish = { dietType: "BALANCED" as const, allergies: ["Cá"], dislikedFoods: [] };
+
+  it("chỉ món an toàn với hồ sơ dị ứng Cá (không món nào có cá, nước mắm…), mỗi món chỉ tên, bữa, kcal", () => {
+    const library = chatLibraryContext(recipes, allergicToFish);
+    const byName = new Map(recipes.map((recipe) => [recipe.name, recipe]));
+    expect(library).toHaveLength(recipes.filter((recipe) => recipeFit(recipe, allergicToFish).safe).length);
+    expect(library.length).toBeGreaterThan(0);
+    expect(library.length).toBeLessThan(recipes.length);
+    for (const item of library) {
+      expect(Object.keys(item).sort()).toEqual(["kcal", "meals", "name"]);
+      expect(recipeFit(byName.get(item.name)!, allergicToFish).safe).toBe(true);
+    }
+    expect(library.map((item) => item.name)).not.toContain("Canh chua cá lóc (kèm cơm)");
+    expect(library.find((item) => item.name === byName.get(library[0].name)!.name)).toMatchObject({ kcal: byName.get(library[0].name)!.calories });
+  });
+
+  it("không gửi món ẩn hoặc đã xóa", () => {
+    const [hidden, deleted, ...rest] = recipes;
+    const library = chatLibraryContext([{ ...hidden, hiddenAt: new Date() }, { ...deleted, deletedAt: new Date() }, ...rest], null);
+    expect(library.map((item) => item.name)).not.toEqual(expect.arrayContaining([hidden.name]));
+    expect(library.map((item) => item.name)).not.toContain(deleted.name);
+    expect(library).toHaveLength(rest.length);
+  });
+
+  it(`tối đa ${CHAT_LIBRARY_LIMIT} món`, () => {
+    const many = Array.from({ length: 70 }, (_, index) => ({ ...recipes[0], name: `Món ${String(index).padStart(2, "0")}` }));
+    expect(chatLibraryContext(many, null)).toHaveLength(CHAT_LIBRARY_LIMIT);
   });
 });

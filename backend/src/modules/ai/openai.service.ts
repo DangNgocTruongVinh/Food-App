@@ -2,12 +2,14 @@ import OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
 import { env } from "../../config/env.js";
 import {
-  mealPlanSystemPrompt, mealPlanUserPrompt, missingAIChatResponse,
+  allergyRetryPrompt, mealPlanSystemPrompt, mealPlanUserPrompt, missingAIChatResponse,
   nutritionChatSystemPrompt, nutritionChatUserPrompt,
 } from "./ai.prompts.js";
 import { generatedPlanSchema, type GeneratedPlan } from "./ai.schema.js";
 
 export type ChatTurn = { role: "user" | "assistant"; content: string };
+/** Gọi lại sau câu trả lời có thành phần dị ứng: gửi kèm câu trả lời trước và các cụm phải thay. */
+export type ChatCorrection = { previousAnswer: string; allergyTerms: string[] };
 /** Trợ lý AI (một câu trả lời): tối đa 45 giây, thử lại một lần. */
 export const CHAT_TIMEOUT_MS = 45_000;
 // Tạo thực đơn 7 ngày: tối đa 120 giây (đo thực tế 80–90+ giây), không thử lại (nginx chờ 180 giây); quá hạn/lỗi thì dùng bộ tạo dự phòng.
@@ -30,7 +32,7 @@ export function createOpenAIService(client: OpenAI | null, model: string) {
     },
 
     /** history: vài tin gần nhất (đã cắt ngắn) để AI hiểu câu hỏi nối tiếp; câu hỏi hiện tại đi kèm ngữ cảnh. */
-    async answerNutritionQuestion(context: unknown, question: string, history: ChatTurn[] = []) {
+    async answerNutritionQuestion(context: unknown, question: string, history: ChatTurn[] = [], correction?: ChatCorrection) {
       if (!client) return missingAIChatResponse;
       const response = await client.responses.create({
         model,
@@ -38,6 +40,10 @@ export function createOpenAIService(client: OpenAI | null, model: string) {
           { role: "system", content: nutritionChatSystemPrompt },
           ...history,
           { role: "user", content: nutritionChatUserPrompt(context, question) },
+          ...(correction ? [
+            { role: "assistant" as const, content: correction.previousAnswer },
+            { role: "user" as const, content: allergyRetryPrompt(correction.allergyTerms) },
+          ] : []),
         ],
       }, { timeout: CHAT_TIMEOUT_MS, maxRetries: 1 });
       return response.output_text;
@@ -53,5 +59,5 @@ const openAIService = createOpenAIService(client, env.OPENAI_MODEL);
 /** Chỉ cho biết đã cấu hình OpenAI hay chưa; không bao giờ trả về key. */
 export const isAIConfigured = () => client !== null;
 export const requestMealPlan = (context: unknown) => openAIService.generatePlan(context);
-export const requestNutritionAnswer = (context: unknown, question: string, history: ChatTurn[] = []) =>
-  openAIService.answerNutritionQuestion(context, question, history);
+export const requestNutritionAnswer = (context: unknown, question: string, history: ChatTurn[] = [], correction?: ChatCorrection) =>
+  openAIService.answerNutritionQuestion(context, question, history, correction);

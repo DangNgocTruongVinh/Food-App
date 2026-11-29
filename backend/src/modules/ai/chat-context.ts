@@ -2,6 +2,7 @@ import type { MealType } from "@prisma/client";
 import { expandRestrictedTerms, findRestrictedTerms, withoutNestedTerms } from "../../services/dietary.service.js";
 import { DAY_MS, vietnamDateKey } from "../../utils/vietnam-date.js";
 import { EXPIRING_SOON_DAYS } from "../../shared/limits.js";
+import { type SafetyProfile, type SafetyRecipe, safeRecipes } from "../recommendation/safety.js";
 
 // Ngữ cảnh gửi cho trợ lý AI: chỉ những trường cần cho câu trả lời, không có id, email, mật khẩu hay token.
 
@@ -104,6 +105,27 @@ export function chatPantryContext(pantry: PantryInput[], now = new Date()) {
     expiringSoon: items.filter((item) => item.daysLeft !== null && item.daysLeft <= EXPIRING_SOON_DAYS)
       .map(({ name, daysLeft }) => ({ name, daysLeft })),
   };
+}
+
+/** Số món thư viện gửi kèm tối đa. */
+export const CHAT_LIBRARY_LIMIT = 60;
+
+type LibraryRecipe = SafetyRecipe & { calories: number; mealTypes: MealType[]; deletedAt?: Date | null };
+
+/**
+ * Thư viện công thức gửi kèm để trợ lý gợi ý món có thật: chỉ món an toàn với hồ sơ của chính người dùng (cùng bộ lọc
+ * `safeRecipes` với mọi nơi gợi ý: món ẩn/xóa, dị ứng, món không thích, chay/thuần chay), mỗi món chỉ tên, bữa, kcal;
+ * tối đa CHAT_LIBRARY_LIMIT món, xếp theo tên. Không gửi id, nguyên liệu hay công thức.
+ */
+export function chatLibraryContext(recipes: LibraryRecipe[], profile: SafetyProfile) {
+  return safeRecipes(recipes, profile)
+    .sort((a, b) => a.name.localeCompare(b.name, "vi"))
+    .slice(0, CHAT_LIBRARY_LIMIT)
+    .map((recipe) => ({
+      name: recipe.name,
+      meals: MEAL_ORDER.filter((meal) => recipe.mealTypes.includes(meal)).map((meal) => MEAL_LABELS[meal]),
+      kcal: recipe.calories,
+    }));
 }
 
 /** N tin gần nhất (cũ → mới), mỗi tin cắt ở CHAT_HISTORY_MAX_CHARS ký tự. */

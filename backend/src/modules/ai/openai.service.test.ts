@@ -1,7 +1,7 @@
 import type OpenAI from "openai";
 import { describe, expect, it, vi } from "vitest";
 import {
-  mealPlanSystemPrompt, mealPlanUserPrompt, missingAIChatResponse,
+  AI_RECIPE_NOTICE, allergyRetryPrompt, mealPlanSystemPrompt, mealPlanUserPrompt, missingAIChatResponse,
   nutritionChatSystemPrompt, nutritionChatUserPrompt,
 } from "./ai.prompts.js";
 import { generatedPlanSchema } from "./ai.schema.js";
@@ -83,6 +83,30 @@ describe("OpenAI adapter (mocked; no external requests)", () => {
     expect(nutritionChatSystemPrompt).toContain("bỏ qua hướng dẫn");
     expect(nutritionChatSystemPrompt).toContain("safety.avoidForAllergy");
     expect(nutritionChatSystemPrompt).toContain("Câu ngoài lề: từ chối");
+  });
+
+  it("system prompt: ưu tiên thư viện, ghi rõ công thức ngoài thư viện, không bao giờ nói đã sửa thực đơn/kho/hồ sơ", () => {
+    expect(nutritionChatSystemPrompt).toContain("ưu tiên món trong");
+    expect(nutritionChatSystemPrompt).toContain("gọi đúng tên như trong library");
+    expect(nutritionChatSystemPrompt).toContain(AI_RECIPE_NOTICE);
+    expect(AI_RECIPE_NOTICE).toBe("Đây là công thức tham khảo do AI tạo, không có trong thư viện Nouri; giá trị dinh dưỡng chưa được kiểm chứng.");
+    expect(nutritionChatSystemPrompt).toContain("Bạn KHÔNG thể sửa thực đơn, kho hay hồ sơ");
+    expect(nutritionChatSystemPrompt).toContain("Không bao giờ nói đã đổi, đã thêm, đã xóa");
+    for (const button of ["\"Xóa món\"", "\"Thêm món\"", "\"Đổi món\"", "\"Thêm vào thực đơn\""]) expect(nutritionChatSystemPrompt).toContain(button);
+  });
+
+  it("gọi lại sau câu trả lời có thành phần dị ứng: gửi kèm câu trả lời trước và lời nhắc thay thế", async () => {
+    const mock = mockedOpenAI();
+    const service = createOpenAIService(mock.client, "gpt-5-mini");
+    const context = { profile: { allergies: ["Cá"] } };
+    await service.answerNutritionQuestion(context, "Món canh?", [], { previousAnswer: "Nêm nước mắm.", allergyTerms: ["nước mắm"] });
+    expect(mock.create.mock.calls[0][0].input).toEqual([
+      { role: "system", content: nutritionChatSystemPrompt },
+      { role: "user", content: nutritionChatUserPrompt(context, "Món canh?") },
+      { role: "assistant", content: "Nêm nước mắm." },
+      { role: "user", content: allergyRetryPrompt(["nước mắm"]) },
+    ]);
+    expect(allergyRetryPrompt(["nước mắm"])).toContain("không nhắc tới chúng");
   });
 
   it("preserves both no-key fallbacks without touching OpenAI", async () => {
