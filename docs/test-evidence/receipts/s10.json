@@ -1,0 +1,58 @@
+{
+  "id": "s10",
+  "kind": "receipt",
+  "store": "SIEU THI MAU BINH MINH",
+  "note": "TỔNG HỢP: hóa đơn do script gen-synthetic-receipts.ts sinh ra, không phải hóa đơn thật.",
+  "items": [
+    {
+      "name": "Tôm sú",
+      "quantity": 0.765,
+      "unit": "KG",
+      "price": 221085
+    },
+    {
+      "name": "Thịt heo xay",
+      "quantity": 0.297,
+      "unit": "KG",
+      "price": 38313
+    },
+    {
+      "name": "Hành lá",
+      "quantity": 2,
+      "unit": "ITEM",
+      "price": 10000
+    },
+    {
+      "name": "Cá hồi",
+      "quantity": 0.54,
+      "unit": "KG",
+      "price": 247860
+    },
+    {
+      "name": "Bánh phở",
+      "quantity": 500,
+      "unit": "G",
+      "price": 18000
+    },
+    {
+      "name": "Dầu ăn",
+      "quantity": 1,
+      "unit": "L",
+      "price": 52000
+    },
+    {
+      "name": "Nước tương",
+      "quantity": 500,
+      "unit": "ML",
+      "price": 21000
+    }
+  ],
+  "ignored": [
+    "GIAM GIA",
+    "TUI NILON",
+    "TONG CONG",
+    "VAT 8%",
+    "TIEN KHACH DUA",
+    "TIEN THOI"
+  ]
+}

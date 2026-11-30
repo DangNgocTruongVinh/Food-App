@@ -1,0 +1,76 @@
+{
+  "id": "s04",
+  "kind": "receipt",
+  "store": "SIEU THI MAU AN PHAT",
+  "note": "TỔNG HỢP: hóa đơn do script gen-synthetic-receipts.ts sinh ra, không phải hóa đơn thật.",
+  "items": [
+    {
+      "name": "Nước tương",
+      "quantity": 500,
+      "unit": "ML",
+      "price": 21000
+    },
+    {
+      "name": "Hành lá",
+      "quantity": 2,
+      "unit": "ITEM",
+      "price": 10000
+    },
+    {
+      "name": "Muối",
+      "quantity": 1000,
+      "unit": "G",
+      "price": 12000
+    },
+    {
+      "name": "Khoai lang",
+      "quantity": 1.091,
+      "unit": "KG",
+      "price": 30548
+    },
+    {
+      "name": "Cá lóc",
+      "quantity": 0.512,
+      "unit": "KG",
+      "price": 50688
+    },
+    {
+      "name": "Rau muống",
+      "quantity": 1,
+      "unit": "ITEM",
+      "price": 8000
+    },
+    {
+      "name": "Thịt bò",
+      "quantity": 1.009,
+      "unit": "KG",
+      "price": 281511
+    },
+    {
+      "name": "Bánh phở",
+      "quantity": 500,
+      "unit": "G",
+      "price": 18000
+    },
+    {
+      "name": "Dầu ăn",
+      "quantity": 1,
+      "unit": "L",
+      "price": 52000
+    },
+    {
+      "name": "Trứng gà",
+      "quantity": 10,
+      "unit": "ITEM",
+      "price": 32000
+    }
+  ],
+  "ignored": [
+    "GIAM GIA",
+    "TUI NILON",
+    "TONG CONG",
+    "VAT 8%",
+    "TIEN KHACH DUA",
+    "TIEN THOI"
+  ]
+}

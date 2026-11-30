@@ -1,0 +1,76 @@
+{
+  "id": "s01",
+  "kind": "receipt",
+  "store": "CUA HANG THUC PHAM XANH",
+  "note": "TỔNG HỢP: hóa đơn do script gen-synthetic-receipts.ts sinh ra, không phải hóa đơn thật.",
+  "items": [
+    {
+      "name": "Nước tương",
+      "quantity": 500,
+      "unit": "ML",
+      "price": 21000
+    },
+    {
+      "name": "Cà rốt",
+      "quantity": 1.238,
+      "unit": "KG",
+      "price": 30950
+    },
+    {
+      "name": "Ức gà",
+      "quantity": 1.01,
+      "unit": "KG",
+      "price": 89890
+    },
+    {
+      "name": "Tôm sú",
+      "quantity": 0.359,
+      "unit": "KG",
+      "price": 103751
+    },
+    {
+      "name": "Cá hồi",
+      "quantity": 1.293,
+      "unit": "KG",
+      "price": 593487
+    },
+    {
+      "name": "Hành lá",
+      "quantity": 1,
+      "unit": "ITEM",
+      "price": 5000
+    },
+    {
+      "name": "Gạo",
+      "quantity": 5,
+      "unit": "KG",
+      "price": 185000
+    },
+    {
+      "name": "Thịt heo ba chỉ",
+      "quantity": 0.229,
+      "unit": "KG",
+      "price": 36411
+    },
+    {
+      "name": "Trứng gà",
+      "quantity": 20,
+      "unit": "ITEM",
+      "price": 64000
+    },
+    {
+      "name": "Nấm rơm",
+      "quantity": 200,
+      "unit": "G",
+      "price": 24000
+    }
+  ],
+  "ignored": [
+    "GIAM GIA",
+    "TUI NILON",
+    "TONG CONG",
+    "VAT 8%",
+    "TIEN KHACH DUA",
+    "TIEN THOI"
+  ]
+}

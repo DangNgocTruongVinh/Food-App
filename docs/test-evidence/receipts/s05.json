@@ -1,0 +1,58 @@
+{
+  "id": "s05",
+  "kind": "receipt",
+  "store": "CUA HANG THUC PHAM XANH",
+  "note": "TỔNG HỢP: hóa đơn do script gen-synthetic-receipts.ts sinh ra, không phải hóa đơn thật. Có dòng hàng tách hai dòng.",
+  "items": [
+    {
+      "name": "Hành lá",
+      "quantity": 2,
+      "unit": "ITEM",
+      "price": 10000
+    },
+    {
+      "name": "Nước tương",
+      "quantity": 1000,
+      "unit": "ML",
+      "price": 42000
+    },
+    {
+      "name": "Ức gà",
+      "quantity": 0.864,
+      "unit": "KG",
+      "price": 76896
+    },
+    {
+      "name": "Sữa chua",
+      "quantity": 800,
+      "unit": "G",
+      "price": 56000
+    },
+    {
+      "name": "Bí đỏ",
+      "quantity": 0.901,
+      "unit": "KG",
+      "price": 19822
+    },
+    {
+      "name": "Khoai lang",
+      "quantity": 1.134,
+      "unit": "KG",
+      "price": 31752
+    },
+    {
+      "name": "Thịt heo ba chỉ",
+      "quantity": 1.272,
+      "unit": "KG",
+      "price": 202248
+    }
+  ],
+  "ignored": [
+    "GIAM GIA",
+    "TUI NILON",
+    "TONG CONG",
+    "VAT 8%",
+    "TIEN KHACH DUA",
+    "TIEN THOI"
+  ]
+}

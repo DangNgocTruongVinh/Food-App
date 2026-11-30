@@ -1,0 +1,76 @@
+{
+  "id": "s03",
+  "kind": "receipt",
+  "store": "MINI MART MAU 24H",
+  "note": "TỔNG HỢP: hóa đơn do script gen-synthetic-receipts.ts sinh ra, không phải hóa đơn thật. Có quy cách SUA TUOI 180ML x4.",
+  "items": [
+    {
+      "name": "Cá hồi",
+      "quantity": 0.39,
+      "unit": "KG",
+      "price": 179010
+    },
+    {
+      "name": "Nước tương",
+      "quantity": 1000,
+      "unit": "ML",
+      "price": 42000
+    },
+    {
+      "name": "Nấm rơm",
+      "quantity": 400,
+      "unit": "G",
+      "price": 48000
+    },
+    {
+      "name": "Sữa tươi",
+      "quantity": 1440,
+      "unit": "ML",
+      "price": 68000
+    },
+    {
+      "name": "Bông cải xanh",
+      "quantity": 1.031,
+      "unit": "KG",
+      "price": 50519
+    },
+    {
+      "name": "Trứng gà",
+      "quantity": 30,
+      "unit": "ITEM",
+      "price": 96000
+    },
+    {
+      "name": "Muối",
+      "quantity": 500,
+      "unit": "G",
+      "price": 6000
+    },
+    {
+      "name": "Cà rốt",
+      "quantity": 0.361,
+      "unit": "KG",
+      "price": 9025
+    },
+    {
+      "name": "Hành lá",
+      "quantity": 1,
+      "unit": "ITEM",
+      "price": 5000
+    },
+    {
+      "name": "Bí đỏ",
+      "quantity": 0.246,
+      "unit": "KG",
+      "price": 5412
+    }
+  ],
+  "ignored": [
+    "GIAM GIA",
+    "TUI NILON",
+    "TONG CONG",
+    "VAT 8%",
+    "TIEN KHACH DUA",
+    "TIEN THOI"
+  ]
+}

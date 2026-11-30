@@ -1,0 +1,13 @@
+# docker stats lúc nghỉ — 30/11/2026 15:03, commit 80452fa
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %
+app_food-frontend-1   0.00%     7.656MiB / 7.643GiB   0.10%
+app_food-backend-1    0.00%     55.59MiB / 7.643GiB   0.71%
+app_food-postgres-1   0.00%     45.68MiB / 7.643GiB   0.58%
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %
+app_food-frontend-1   0.00%     7.656MiB / 7.643GiB   0.10%
+app_food-backend-1    0.00%     55.59MiB / 7.643GiB   0.71%
+app_food-postgres-1   0.00%     45.68MiB / 7.643GiB   0.58%
+NAME                  CPU %     MEM USAGE / LIMIT     MEM %
+app_food-frontend-1   0.00%     7.656MiB / 7.643GiB   0.10%
+app_food-backend-1    0.00%     55.59MiB / 7.643GiB   0.71%
+app_food-postgres-1   0.00%     45.68MiB / 7.643GiB   0.58%
