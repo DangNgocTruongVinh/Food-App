@@ -185,34 +185,48 @@ model AdminAuditLog {
   @@index([targetType, targetId, createdAt])
 }
 
+// Vì sao AI chưa kiểm duyệt đủ một bài (bài vẫn được đăng như thường): KHONG_CAU_HINH chưa có OPENAI_API_KEY, LOI Moderation API
+// lỗi, QUA_GIO quá hạn kiểm duyệt, MOT_PHAN chỉ bước "liên quan ăn uống" lỗi. Tác vụ kiểm duyệt lại chạy lại các bài này.
+enum AiReviewSkipReason {
+  KHONG_CAU_HINH
+  LOI
+  QUA_GIO
+  MOT_PHAN
+}
+
 model CommunityPost {
-  id               String               @id @default(cuid())
-  authorId         String
-  author           User                 @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  content          String
+  id                 String               @id @default(cuid())
+  authorId           String
+  author             User                 @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  content            String
   // Công thức có sẵn được gắn kèm (tùy chọn). Restrict: công thức đã được bài viết gắn thì không xóa hẳn, Admin xóa thì chuyển thành xóa mềm (`Recipe.deletedAt`).
-  recipeId         String?
-  recipe           Recipe?              @relation("CommunityPostRecipe", fields: [recipeId], references: [id], onDelete: Restrict)
+  recipeId           String?
+  recipe             Recipe?              @relation("CommunityPostRecipe", fields: [recipeId], references: [id], onDelete: Restrict)
   // Công thức tự viết của thành viên (JSON: tên, khẩu phần, phút, nguyên liệu {tên, số lượng, đơn vị} nhập tự do, các bước).
   // Không phải Recipe: không vào thực đơn, gợi ý, kho. Không đồng thời với recipeId. Kiểm tra bằng Zod (community-member-recipe.ts).
-  memberRecipe     Json?
+  memberRecipe       Json?
   // Khác null: Admin ẩn bài (không hiện ở bảng tin của người khác; tác giả vẫn thấy kèm ghi chú).
-  hiddenAt         DateTime?
+  hiddenAt           DateTime?
   // AI kiểm duyệt (Moderation API + kiểm tra "có liên quan ăn uống"): nghi vấn → khác null, bài chờ Admin duyệt, chỉ tác giả thấy.
   // AI không bao giờ tự xóa bài; không có key/API lỗi thì đăng như thường. aiReviewReason: lý do AI (giữ lại sau khi duyệt).
-  pendingReviewAt  DateTime?
-  aiReviewReason   String?
+  pendingReviewAt    DateTime?
+  aiReviewReason     String?
+  // Khác null: AI chưa kiểm duyệt đủ bài này lúc đăng/sửa (lý do ở aiReviewSkipReason); tác vụ 15 phút kiểm lại, kiểm được thì xóa dấu.
+  // Bài đăng trước khi có cột này để null (không đánh dấu ngược).
+  aiReviewSkippedAt  DateTime?
+  aiReviewSkipReason AiReviewSkipReason?
   // Admin "Chuyển thành công thức": món mới tạo từ công thức tự viết. SetNull: xóa món thì bài chỉ mất liên kết.
-  promotedRecipeId String?
-  promotedRecipe   Recipe?              @relation("CommunityPostPromotedRecipe", fields: [promotedRecipeId], references: [id], onDelete: SetNull)
-  images           CommunityPostImage[]
-  likes            CommunityLike[]
-  comments         CommunityComment[]
-  savedBy          SavedPost[]
-  createdAt        DateTime             @default(now())
-  updatedAt        DateTime             @updatedAt
+  promotedRecipeId   String?
+  promotedRecipe     Recipe?              @relation("CommunityPostPromotedRecipe", fields: [promotedRecipeId], references: [id], onDelete: SetNull)
+  images             CommunityPostImage[]
+  likes              CommunityLike[]
+  comments           CommunityComment[]
+  savedBy            SavedPost[]
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
 
   @@index([createdAt])
+  @@index([aiReviewSkippedAt])
   @@index([authorId, createdAt])
   @@index([recipeId])
   @@index([promotedRecipeId])

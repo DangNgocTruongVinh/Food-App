@@ -1,3 +1,4 @@
+import type { AiReviewSkipReason } from "@prisma/client";
 import type OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
 import { z } from "zod";
@@ -7,9 +8,11 @@ import { reasoningOption } from "../../services/openai-options.js";
 
 // AI kiểm duyệt bài cộng đồng: (1) OpenAI Moderation API (chữ + ảnh), (2) model mini kiểm tra "có liên quan ăn uống không".
 // Kết quả chỉ là đánh dấu "chờ duyệt" cho Admin; AI không bao giờ tự xóa bài. Không có key, hoặc Moderation API lỗi/hết giờ
-// → null (đăng như thường). Bước (2) lỗi thì bỏ qua, chỉ dùng kết quả bước (1). Hai bước chạy song song, hạn chung 8 giây.
+// → bài đăng như thường nhưng mang dấu "chưa kiểm" (skipped) để Admin lọc và tác vụ kiểm duyệt lại chạy lại. Bước (2) lỗi thì
+// dùng kết quả bước (1) và ghi MOT_PHAN. Hai bước chạy song song, hạn chung 8 giây.
 
-export type PostReview = { flagged: boolean; reason: string | null };
+/** skipped khác null: AI chưa kiểm đủ (flagged = false, trừ khi bước (1) đã thấy vi phạm thì vẫn đánh dấu và skipped = null). */
+export type PostReview = { flagged: boolean; reason: string | null; skipped: AiReviewSkipReason | null };
 type ReviewClient = Pick<OpenAI, "moderations" | "responses">;
 
 /** Hạn chung cho cả hai bước kiểm duyệt (người dùng đang chờ đăng bài). */
@@ -33,10 +36,10 @@ export const TOPIC_PROMPT = [
 const unique = <T,>(items: T[]) => [...new Set(items)];
 
 export function createPostReviewer(client: ReviewClient | null, model: string, moderationModel: string) {
-  return async function reviewPost({ text, imageUrls }: { text: string; imageUrls: string[] }): Promise<PostReview | null> {
-    if (!client) return null;
+  return async function reviewPost({ text, imageUrls }: { text: string; imageUrls: string[] }): Promise<PostReview> {
+    if (!client) return { flagged: false, reason: null, skipped: "KHONG_CAU_HINH" };
     const body = text.trim().slice(0, MAX_TEXT);
-    if (!body && !imageUrls.length) return { flagged: false, reason: null };
+    if (!body && !imageUrls.length) return { flagged: false, reason: null, skipped: null };
     // Hai bước chạy song song, chung một hạn REVIEW_TIMEOUT_MS: quá hạn thì cả hai bị hủy (bài đăng như dự phòng).
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), REVIEW_TIMEOUT_MS);
@@ -67,7 +70,7 @@ export function createPostReviewer(client: ReviewClient | null, model: string, m
     ]).finally(() => clearTimeout(timer));
     if (moderation.status === "rejected") {
       console.warn("Kiểm duyệt AI lỗi/quá giờ, đăng bài như thường:", moderation.reason instanceof Error ? moderation.reason.message : moderation.reason);
-      return null;
+      return { flagged: false, reason: null, skipped: controller.signal.aborted ? "QUA_GIO" : "LOI" };
     }
     const reasons: string[] = [];
     const results = moderation.value.results;
@@ -83,7 +86,12 @@ export function createPostReviewer(client: ReviewClient | null, model: string, m
     } else if (!topic.value.foodRelated) {
       reasons.push(`Có thể không liên quan ăn uống: ${topic.value.reason.trim()}`);
     }
-    return { flagged: reasons.length > 0, reason: reasons.length ? reasons.join("; ").slice(0, MAX_REASON) : null };
+    const flagged = reasons.length > 0;
+    return {
+      flagged, reason: flagged ? reasons.join("; ").slice(0, MAX_REASON) : null,
+      // Bước (1) đã thấy vi phạm thì bài vào hàng chờ duyệt, không cần kiểm lại; còn sạch mà bước (2) lỗi → chưa kiểm đủ.
+      skipped: !flagged && topic.status === "rejected" ? "MOT_PHAN" : null,
+    };
   };
 }
 
@@ -95,8 +103,12 @@ export function reviewTextOf(content: string, memberRecipe: { name: string; ingr
   return [content, memberRecipe.name, memberRecipe.ingredients.map((item) => item.name).join(", "), ...memberRecipe.steps].join("\n");
 }
 
-/** Dữ liệu cập nhật bài theo kết quả AI. null (không kiểm được) → không đổi gì. */
-export function reviewData(review: PostReview | null, now = new Date()) {
-  if (!review) return {};
-  return review.flagged ? { pendingReviewAt: now, aiReviewReason: review.reason } : { pendingReviewAt: null, aiReviewReason: null };
+/**
+ * Dữ liệu cập nhật bài theo kết quả AI. Nghi vấn → chờ duyệt; sạch → bỏ chờ duyệt và bỏ dấu "chưa kiểm"; chưa kiểm đủ → chỉ đặt dấu
+ * "chưa kiểm" (giữ nguyên trạng thái chờ duyệt đang có, như trước đây khi không kiểm được).
+ */
+export function reviewData(review: PostReview, now = new Date()) {
+  if (review.flagged) return { pendingReviewAt: now, aiReviewReason: review.reason, aiReviewSkippedAt: null, aiReviewSkipReason: null };
+  if (review.skipped) return { aiReviewSkippedAt: now, aiReviewSkipReason: review.skipped };
+  return { pendingReviewAt: null, aiReviewReason: null, aiReviewSkippedAt: null, aiReviewSkipReason: null };
 }
