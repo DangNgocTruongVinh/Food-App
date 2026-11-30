@@ -1,0 +1,279 @@
+{
+  "pho-bo": {
+    "description": "Phở bò tái với nước dùng xương ninh trong, thơm gừng và hành nướng, hoa hồi, quế; ăn kèm hành lá, rau thơm và giá đỗ."
+  },
+  "ca-kho-to": {
+    "description": "Cá basa kho tộ với nước màu tự thắng, tiêu và ớt, thịt cá săn, nước kho sệt mặn ngọt vừa phải; ăn cùng cơm nóng."
+  },
+  "chao-ga-hanh-gung": {
+    "description": "Cháo gạo rang nấu bằng nước luộc gà nên ngọt và thơm, thêm ức gà xé và gừng ấm bụng; nhẹ nhàng, dễ ăn cho bữa sáng.",
+    "instructions": [
+      "Vo sạch gạo, để ráo rồi rang khô trên chảo lửa vừa khoảng 3 phút đến khi hạt hơi vàng và dậy mùi thơm; gạo rang giúp cháo nhanh nhừ.",
+      "Thái vài lát gừng để luộc gà, phần còn lại thái sợi để rắc lúc ăn; bóc vỏ hành tím rồi đập dập; cắt nhỏ hành lá.",
+      "Cho ức gà vào nồi với 800 ml nước, gừng lát và hành tím; đun sôi rồi hạ lửa vừa luộc 15 phút, vớt bọt. Gà chín khi xiên đũa không còn nước hồng; vớt gà ra, giữ lại nước luộc.",
+      "Cho gạo vào nước luộc gà, nấu lửa nhỏ khoảng 25 phút, cứ 5 phút khuấy một lần để không bén đáy, đến khi hạt gạo nở bung và cháo sánh; nếu cháo quá đặc, thêm chút nước sôi.",
+      "Xé nhỏ thịt gà theo thớ, cho vào nồi cháo, nêm nước mắm cho vừa ăn rồi đun thêm 2 phút.",
+      "Múc cháo ra bát, rắc gừng thái sợi, hành lá và tiêu; ăn nóng."
+    ]
+  },
+  "banh-mi-op-la": {
+    "description": "Bánh mì nóng giòn kẹp hai trứng ốp la lòng đào, dưa leo mát và chút nước tương; món sáng nhanh, không dùng pate hay chả.",
+    "instructions": [
+      "Làm nóng bánh mì trong lò nướng hoặc nồi chiên không dầu ở 180°C khoảng 3 phút cho vỏ giòn lại; nếu không có lò, áp bánh vào chảo khô lửa nhỏ và trở đều tay.",
+      "Rửa sạch dưa leo, thái thành lát dài và mỏng để dễ kẹp.",
+      "Đun nóng dầu ăn trong chảo chống dính ở lửa vừa đến khi dầu láng đều mặt chảo, đập nhẹ hai quả trứng vào, giữ cho lòng đỏ không vỡ.",
+      "Chiên 3–4 phút đến khi lòng trắng chín trắng và mép hơi giòn, lòng đỏ còn lòng đào; muốn trứng chín kỹ hơn thì đậy nắp thêm 1 phút. Rắc chút tiêu.",
+      "Xẻ dọc bánh mì nhưng không cắt rời, cho trứng và dưa leo vào, rưới nước tương đều lên trứng.",
+      "Dùng ngay khi bánh còn nóng giòn."
+    ]
+  },
+  "banh-mi-dau-hu-sa": {
+    "description": "Bánh mì kẹp đậu hũ chiên sả ớt vàng thơm, cà rốt, dưa leo và rau mùi; món sáng thuần chay, đủ đạm từ đậu hũ.",
+    "instructions": [
+      "Cắt đậu hũ thành thanh dày khoảng 1 cm, đặt lên khăn giấy và thấm khô hai mặt để khi chiên không bắn dầu và nhanh vàng.",
+      "Bóc bẹ già của sả rồi băm thật nhuyễn; băm ớt (bỏ qua nếu không ăn cay). Ướp đậu hũ với một nửa phần sả ớt và nước tương trong 10 phút.",
+      "Đun nóng dầu ăn ở lửa vừa, xếp đậu hũ vào chiên mỗi mặt 2–3 phút đến khi vàng đều; hạn chế lật nhiều để đậu không vỡ.",
+      "Cho phần sả ớt còn lại vào chảo, phi thơm khoảng 1 phút rồi đảo nhẹ cho sả bám quanh miếng đậu.",
+      "Gọt vỏ, bào sợi cà rốt, thái lát dưa leo, nhặt rau mùi; làm nóng bánh mì ở 180°C khoảng 3 phút.",
+      "Xẻ bánh mì, kẹp đậu hũ sả, cà rốt, dưa leo và rau mùi; dùng khi bánh còn ấm."
+    ]
+  },
+  "trung-chien-rau-cu": {
+    "description": "Trứng chiên dày kiểu đúc với cà rốt, nấm rơm và hành lá, mặt ngoài vàng, bên trong mềm; nhiều đạm, ít tinh bột.",
+    "instructions": [
+      "Gọt vỏ, bào sợi cà rốt; rửa nấm rơm, cắt bỏ phần chân bám đất rồi thái mỏng; cắt nhỏ hành lá.",
+      "Đập trứng vào tô, thêm nước tương và tiêu, đánh tan khoảng 1 phút đến khi lòng trắng và lòng đỏ hòa đều.",
+      "Cho cà rốt, nấm và hành lá vào tô trứng, trộn đều để rau củ phân bố khắp hỗn hợp.",
+      "Đun nóng dầu ăn trong chảo chống dính ở lửa vừa nhỏ, láng dầu khắp mặt chảo, đổ hỗn hợp trứng vào và dàn đều thành lớp dày.",
+      "Đậy nắp chiên khoảng 5 phút đến khi mặt dưới vàng và mặt trên gần se lại; úp một chiếc đĩa lên chảo để lật trứng, rồi chiên thêm 2–3 phút.",
+      "Cắt trứng thành miếng vừa ăn và dùng nóng."
+    ]
+  },
+  "yen-mach-qua-dem": {
+    "description": "Yến mạch ngâm sữa chua và sữa tươi qua đêm trong tủ lạnh, sáng ra thêm chuối; bữa sáng không cần nấu, nhiều chất xơ.",
+    "instructions": [
+      "Chuẩn bị một hũ thủy tinh có nắp, dung tích khoảng 400 ml; cho yến mạch cán dẹt vào hũ.",
+      "Thêm sữa chua, mật ong và phần lớn sữa tươi (giữ lại khoảng 20 ml), khuấy đều đến khi yến mạch ngập hoàn toàn và không còn chỗ khô.",
+      "Đậy kín nắp, để ngăn mát tủ lạnh (khoảng 4°C) ít nhất 6 giờ hoặc qua đêm để yến mạch hút ẩm, mềm và sánh.",
+      "Sáng hôm sau khuấy lại; nếu hỗn hợp quá đặc, thêm phần sữa tươi đã giữ lại.",
+      "Bóc vỏ chuối, thái lát, xếp lên mặt hũ và dùng lạnh; nên dùng trong vòng 2 ngày kể từ khi ngâm."
+    ]
+  },
+  "sua-dau-nanh": {
+    "description": "Sữa đậu nành tự nấu từ hạt ngâm, lọc kỹ, thơm lá dứa và ngọt nhẹ; thuần chay, uống nóng buổi sáng hoặc để lạnh làm bữa phụ.",
+    "instructions": [
+      "Ngâm đậu nành trong nước khoảng 8 giờ đến khi hạt nở gấp đôi; chà nhẹ trong tay cho bong vỏ, gạn bỏ vỏ nổi và rửa sạch.",
+      "Cho đậu vào máy xay cùng 500 ml nước, xay khoảng 2 phút ở tốc độ cao đến khi thật mịn.",
+      "Lọc hỗn hợp qua túi vải, vắt kiệt lấy nước sữa, bỏ bã.",
+      "Rửa sạch lá dứa, buộc thành bó; cho sữa và lá dứa vào nồi đun ở lửa vừa, khuấy liên tục vì sữa đậu nành rất dễ trào và cháy đáy.",
+      "Khi sữa sôi, hạ lửa nhỏ nấu thêm 10 phút để sữa chín hẳn và hết mùi hăng của đậu.",
+      "Vớt lá dứa, thêm đường khuấy tan; dùng nóng, hoặc để nguội rồi bảo quản ngăn mát và dùng trong 2 ngày."
+    ]
+  },
+  "bun-xao-chay": {
+    "description": "Bún xào khô với đậu hũ chiên vàng, nấm rơm, cà rốt và cải thìa, nêm nước tương; thuần chay, đủ tinh bột, đạm và rau.",
+    "instructions": [
+      "Cắt đậu hũ thành miếng vuông nhỏ, thấm khô; thái sợi cà rốt, cắt khúc cải thìa (để riêng phần cọng và phần lá), thái đôi nấm rơm.",
+      "Trụng bún tươi qua nước sôi rồi để thật ráo, để khi xào bún không bị nát.",
+      "Chiên đậu hũ với một nửa lượng dầu ở lửa vừa khoảng 5 phút đến khi vàng các mặt, để riêng.",
+      "Cho phần dầu còn lại vào chảo, xào cà rốt và nấm 2 phút ở lửa lớn, thêm phần cọng cải thìa xào 1 phút rồi mới cho phần lá.",
+      "Cho bún và đậu hũ vào, rưới nước tương, dùng đũa đảo nhanh tay 2–3 phút cho bún tơi và thấm đều.",
+      "Rắc tiêu, tắt bếp và dùng nóng."
+    ]
+  },
+  "thit-kho-trung": {
+    "description": "Thịt ba chỉ kho nước dừa với trứng luộc, nước kho sánh màu cánh gián, đậm đà kiểu miền Nam; ăn cùng cơm trắng.",
+    "instructions": [
+      "Luộc trứng trong nước sôi 10 phút, vớt ra ngâm nước lạnh rồi bóc vỏ.",
+      "Rửa sạch thịt ba chỉ, cắt miếng vuông khoảng 3 cm; băm tỏi và hành tím; ướp thịt với nước mắm, đường, tỏi, hành tím trong 20 phút.",
+      "Cho thịt vào nồi, đảo ở lửa vừa khoảng 5 phút đến khi thịt săn lại và ra bớt mỡ.",
+      "Đổ nước dừa ngập thịt, đun sôi rồi hạ lửa nhỏ, vớt bọt để nước kho trong; kho khoảng 40 phút, không đậy kín nắp.",
+      "Cho trứng vào kho thêm 15 phút, thỉnh thoảng trở trứng cho lên màu đều, đến khi nước sánh và thịt mềm.",
+      "Trong lúc kho thịt, vo gạo và nấu cơm; dùng thịt kho nóng với cơm."
+    ]
+  },
+  "canh-chua-ca-loc": {
+    "description": "Canh chua miền Tây nấu cá lóc với thơm, cà chua, đậu bắp, bạc hà và giá, chua ngọt từ me, thơm ngò om; ăn cùng cơm.",
+    "instructions": [
+      "Làm sạch cá lóc, cắt khúc dày khoảng 2 cm; ngâm me chua với 50 ml nước nóng, dầm tan rồi lọc lấy nước, bỏ hạt.",
+      "Cắt thơm thành miếng mỏng, cà chua múi cau, đậu bắp xéo; tước vỏ bạc hà, cắt khúc; rửa giá đỗ; cắt nhỏ ngò om.",
+      "Đun sôi 700 ml nước, cho thơm và nước me vào nấu 5 phút để nước canh có vị chua ngọt.",
+      "Thả cá vào, nấu lửa vừa khoảng 8 phút đến khi thịt cá trắng và chín, vớt bọt để nước trong; không khuấy mạnh để cá không vỡ.",
+      "Nêm nước mắm và đường, nếm lại cho vị chua, ngọt, mặn hài hòa.",
+      "Cho cà chua, đậu bắp, bạc hà vào nấu thêm 2 phút để rau còn giòn; tắt bếp, thêm giá đỗ và ngò om. Ăn cùng cơm nấu từ gạo."
+    ]
+  },
+  "ga-xao-sa-ot": {
+    "description": "Đùi gà rút xương xào sả ớt, thịt săn vàng cạnh, thơm sả và cay nhẹ; món mặn quen thuộc ăn cùng cơm nóng.",
+    "instructions": [
+      "Rút xương đùi gà, cắt miếng vừa ăn, thấm khô; bóc bẹ già của sả rồi băm nhuyễn; băm tỏi, hành tím; thái lát ớt.",
+      "Ướp gà với nước mắm, đường và một nửa phần sả băm trong 15 phút cho thấm.",
+      "Đun nóng dầu ăn ở lửa vừa, phi tỏi, hành tím và phần sả còn lại khoảng 1 phút đến khi vàng thơm; không để sả cháy vì sẽ đắng.",
+      "Cho gà vào, tăng lửa lớn, xào 8–10 phút đến khi thịt săn, vàng cạnh và không còn nước hồng khi cắt thử.",
+      "Thêm ớt, đảo đều 1 phút; nếm và nêm lại cho vừa ăn.",
+      "Nấu cơm từ gạo; dùng gà xào nóng với cơm."
+    ]
+  },
+  "canh-bi-do-tom": {
+    "description": "Canh bí đỏ ngọt bùi nấu với tôm tươi băm, nước canh ngọt tự nhiên, nhẹ bụng; ăn cùng cơm cho bữa trưa hoặc tối.",
+    "instructions": [
+      "Gọt vỏ bí đỏ, bỏ ruột và hạt, cắt miếng vuông khoảng 2 cm rồi rửa sạch.",
+      "Bóc vỏ tôm, rút chỉ đen trên lưng, rửa sạch rồi băm sơ; thái mỏng hành tím, cắt nhỏ hành lá.",
+      "Đun nóng dầu ăn trong nồi, phi hành tím đến thơm, cho tôm vào xào khoảng 2 phút đến khi tôm chuyển đỏ.",
+      "Thêm 600 ml nước, đun sôi, vớt bọt rồi cho bí đỏ vào nấu ở lửa vừa 12–15 phút đến khi xiên đũa vào bí thấy mềm.",
+      "Nêm nước mắm cho vừa ăn; không nấu quá lâu để bí không nát làm canh đục.",
+      "Thêm hành lá và tiêu rồi tắt bếp; ăn cùng cơm nấu từ gạo."
+    ]
+  },
+  "bo-xao-bong-cai": {
+    "description": "Thịt bò thái mỏng xào nhanh với bông cải xanh và cà rốt, bò mềm, rau giòn xanh; không kèm cơm, nhiều đạm, ít tinh bột.",
+    "instructions": [
+      "Thái thịt bò thật mỏng, cắt ngang thớ để thịt mềm; ướp với một nửa nước tương, một nửa tỏi băm và tiêu trong 10 phút.",
+      "Cắt bông cải xanh thành từng nhánh nhỏ, ngâm nước 5 phút rồi rửa lại; gọt vỏ, thái lát cà rốt.",
+      "Chần bông cải và cà rốt trong nước sôi 1 phút, vớt ra thả vào nước lạnh để giữ màu xanh, để ráo.",
+      "Đun nóng dầu ăn ở lửa lớn, phi phần tỏi còn lại cho thơm, cho bò vào xào nhanh 1–2 phút đến khi vừa tái thì trút ra đĩa.",
+      "Cho bông cải và cà rốt vào chảo xào 2 phút, thêm phần nước tương còn lại.",
+      "Đổ bò vào đảo nhanh 30 giây cho nóng đều, tắt bếp và dùng ngay để bò không bị dai."
+    ]
+  },
+  "ca-hap-gung-hanh": {
+    "description": "Cá diêu hồng hấp với gừng và hành lá, rưới dầu nóng và nước tương, ăn kèm cải ngọt luộc; thanh nhẹ, nhiều đạm, ít tinh bột.",
+    "instructions": [
+      "Làm sạch cá diêu hồng: đánh vảy, bỏ mang và ruột; khứa vài đường chéo trên thân để gia vị thấm, rồi thấm khô.",
+      "Thái sợi gừng, cắt khúc hành lá; lót một nửa gừng hành xuống đĩa, đặt cá lên và rải phần còn lại lên mặt cá.",
+      "Đun sôi nước trong nồi hấp rồi mới đặt đĩa cá vào; hấp lửa lớn 12–15 phút đến khi thịt cá trắng đục, xiên đũa vào phần dày nhất thấy chín tới xương.",
+      "Đun nóng dầu ăn đến khi bốc khói nhẹ, rưới lên cá để gừng hành dậy mùi, sau đó rưới nước tương.",
+      "Đun sôi nước với muối, luộc cải ngọt khoảng 2 phút cho rau vừa chín và còn xanh, vớt ra để ráo.",
+      "Dùng cá nóng kèm cải ngọt luộc."
+    ]
+  },
+  "dau-hu-sot-ca-chua": {
+    "description": "Đậu hũ chiên vàng om trong sốt cà chua chua ngọt, nêm nước tương, rắc hành lá; món thuần chay đưa cơm, dễ làm.",
+    "instructions": [
+      "Cắt đậu hũ miếng vuông khoảng 3 cm, thấm khô bằng khăn giấy; cà chua bỏ hạt, thái hạt lựu; cắt nhỏ hành lá.",
+      "Đun nóng dầu ăn ở lửa vừa, chiên đậu hũ 5–6 phút, trở nhẹ tay đến khi vàng đều các mặt, vớt ra.",
+      "Để lại khoảng một thìa dầu trong chảo, xào cà chua 4–5 phút, dùng muôi ấn nhẹ cho cà chua mềm và ra nước sốt.",
+      "Thêm nước tương, đường và khoảng 50 ml nước, đun sôi đến khi sốt hơi sánh; nếm lại vị chua ngọt.",
+      "Cho đậu hũ vào, đảo nhẹ cho sốt bám đều, đun nhỏ lửa 3 phút để đậu thấm sốt.",
+      "Rắc hành lá, tắt bếp; dùng với cơm nấu từ gạo."
+    ]
+  },
+  "canh-chua-chay": {
+    "description": "Canh chua chay với đậu hũ chiên, nấm rơm, thơm, cà chua, đậu bắp và bạc hà, chua thanh từ me, nêm nước tương; thuần chay, ăn cùng cơm.",
+    "instructions": [
+      "Ngâm me chua với 50 ml nước nóng, dầm tan rồi lọc lấy nước, bỏ hạt.",
+      "Cắt đậu hũ miếng vừa ăn, thấm khô, chiên sơ với dầu ăn khoảng 3 phút cho vàng mặt để khi nấu không bị vỡ.",
+      "Cắt thơm miếng mỏng, cà chua múi cau, đậu bắp xéo; tước vỏ bạc hà, cắt khúc; cắt bỏ chân nấm rơm, rửa sạch; rửa giá đỗ, cắt nhỏ ngò om.",
+      "Đun sôi 700 ml nước với thơm và nước me trong 5 phút.",
+      "Cho nấm rơm và đậu hũ vào nấu 4 phút; nêm nước tương và đường, nếm cho vị chua ngọt vừa.",
+      "Thêm cà chua, đậu bắp, bạc hà, nấu 2 phút rồi tắt bếp; cho giá đỗ và ngò om vào. Ăn cùng cơm nấu từ gạo."
+    ]
+  },
+  "nam-kho-tieu": {
+    "description": "Nấm đông cô và nấm bào ngư kho với nước tương, đường và tiêu đến khi sệt lại, thơm cay, đậm vị; món thuần chay đưa cơm.",
+    "instructions": [
+      "Rửa sạch nấm đông cô và nấm bào ngư, cắt bỏ phần chân cứng, vắt ráo; xé nấm bào ngư thành sợi to.",
+      "Đun nóng dầu ăn trong nồi hoặc chảo sâu lòng ở lửa vừa, cho nấm vào xào khoảng 3 phút đến khi nấm săn lại và dậy mùi.",
+      "Thêm nước tương, đường và 80 ml nước, đảo đều cho nấm ngấm gia vị.",
+      "Đun sôi rồi hạ lửa nhỏ, kho 12–15 phút, thỉnh thoảng đảo nhẹ, đến khi nước kho sệt lại và bám quanh nấm.",
+      "Rắc tiêu xay và ớt thái lát, đảo đều 1 phút rồi tắt bếp.",
+      "Ăn nóng cùng cơm nấu từ gạo."
+    ]
+  },
+  "mi-y-sot-bo-bam": {
+    "description": "Mì Ý sốt bò bằm kiểu Bolognese giản lược: hành tây, tỏi và thịt bò xay om cùng cà chua đến khi sốt sệt, rưới lên spaghetti.",
+    "instructions": [
+      "Băm nhỏ hành tây và tỏi; rửa sạch cà chua, thái hạt lựu.",
+      "Đun nóng dầu ô liu ở lửa vừa, phi hành tây và tỏi khoảng 3 phút đến khi hành mềm trong và thơm.",
+      "Cho thịt bò xay vào xào khoảng 5 phút, dùng muôi tán tơi để thịt không vón cục, đến khi thịt săn và đổi màu.",
+      "Thêm cà chua, một nửa lượng muối, tiêu và 100 ml nước; đun sôi rồi hạ lửa nhỏ, đun liu riu khoảng 20 phút, thỉnh thoảng khuấy, đến khi sốt sệt.",
+      "Trong lúc đun sốt, đun sôi nồi nước với phần muối còn lại, luộc mì Ý 9–10 phút (theo hướng dẫn trên gói) đến khi mì chín vừa, vớt ra để ráo.",
+      "Cho mì ra đĩa, rưới sốt bò bằm lên trên hoặc trộn đều mì với sốt; dùng nóng."
+    ]
+  },
+  "ga-teriyaki": {
+    "instructions": [
+      "Pha sốt teriyaki: băm nhuyễn gừng và tỏi, khuấy cùng nước tương, mật ong và 30 ml nước đến khi mật ong tan.",
+      "Rút xương đùi gà, để nguyên miếng; khứa nhẹ phần thịt dày cho gà chín đều, thấm khô da.",
+      "Đun nóng dầu ăn trong chảo ở lửa vừa, đặt gà mặt da xuống, áp chảo 6–7 phút không xê dịch đến khi da vàng giòn; lật mặt áp thêm 5 phút.",
+      "Đổ sốt vào chảo, hạ lửa nhỏ, đun 3–4 phút, liên tục rưới sốt lên gà đến khi sốt sánh bóng và bám đều; không để lửa lớn vì mật ong dễ cháy.",
+      "Hấp bông cải xanh khoảng 3 phút cho vừa chín và còn xanh; nấu cơm từ gạo.",
+      "Thái gà thành lát, rưới phần sốt còn lại, rắc mè rang; dùng cùng cơm và bông cải."
+    ]
+  },
+  "com-tron-han-quoc": {
+    "description": "Bibimbap không thịt: cơm nóng xếp cùng rau bó xôi, giá, cà rốt, nấm, dưa leo, trứng ốp la và tương ớt Hàn Quốc, trộn đều trước khi ăn.",
+    "instructions": [
+      "Nấu cơm từ gạo và giữ nóng.",
+      "Chần rau cải bó xôi và giá đỗ trong nước sôi 1 phút, vớt ra vắt ráo, trộn mỗi loại với một ít dầu mè.",
+      "Thái sợi cà rốt, dưa leo và nấm đông cô; xào cà rốt và nấm với dầu ăn ở lửa vừa khoảng 2 phút đến khi vừa chín, để riêng.",
+      "Ốp la trứng ở lửa vừa khoảng 3 phút, giữ lòng đỏ còn mềm.",
+      "Cho cơm nóng vào tô, xếp từng loại rau thành từng phần quanh mặt cơm, đặt trứng ở giữa.",
+      "Thêm tương ớt Hàn Quốc, rắc mè rang; trộn đều cả tô trước khi ăn để lòng đỏ và tương phủ đều cơm."
+    ]
+  },
+  "salad-hy-lap": {
+    "instructions": [
+      "Rửa sạch dưa leo, cà chua, ớt chuông và hành tây, để thật ráo nước.",
+      "Cắt dưa leo và cà chua thành miếng vừa ăn, thái sợi ớt chuông, thái hành tây thành lát mỏng.",
+      "Ngâm hành tây trong nước lạnh 5 phút để bớt hăng, vớt ra để ráo.",
+      "Pha sốt: khuấy đều dầu ô liu, giấm và lá oregano khô trong một chén nhỏ.",
+      "Cho rau củ và ô liu đen vào tô lớn, rưới sốt, trộn nhẹ tay để rau không dập.",
+      "Cắt phô mai feta thành khối, đặt lên mặt salad; dùng ngay khi rau còn giòn, không trộn sẵn quá lâu vì rau sẽ ra nước."
+    ]
+  },
+  "goi-cuon-tom-thit": {
+    "description": "Gỏi cuốn bánh tráng với tôm, thịt heo luộc, bún và rau sống, chấm tương đen đậu phộng; mỗi phần hai cuốn, hợp làm bữa phụ hoặc bữa trưa nhẹ.",
+    "instructions": [
+      "Luộc thịt heo nạc trong nước sôi khoảng 12 phút đến khi xiên đũa không còn nước hồng, để nguội rồi thái lát mỏng.",
+      "Luộc tôm 2–3 phút đến khi tôm đỏ và cong lại, vớt ra, bóc vỏ, rút chỉ và chẻ đôi theo chiều dọc.",
+      "Rửa sạch xà lách, rau thơm và hẹ, để ráo.",
+      "Nhúng nhanh bánh tráng qua nước rồi trải ra mặt phẳng; xếp xà lách, bún, rau thơm, thịt, sau đó đặt tôm với mặt đỏ úp xuống ở mép trên.",
+      "Gấp hai mép bên vào, cuộn chặt tay, cài một cọng hẹ ở đầu cuốn; làm tương tự với cuốn thứ hai.",
+      "Pha nước chấm: khuấy tương đen với chút nước ấm, đun sôi 1 phút, để nguội rồi rắc đậu phộng giã dập."
+    ]
+  },
+  "che-dau-den": {
+    "description": "Chè đậu đen ninh nhừ, hạt mềm mà vẫn nguyên, ngọt thanh, ăn kèm nước cốt dừa béo nhẹ; thuần chay, dùng nóng hoặc lạnh.",
+    "instructions": [
+      "Ngâm đậu đen trong nước khoảng 4 giờ, đãi sạch và bỏ hạt lép nổi trên mặt nước.",
+      "Cho đậu vào nồi với 600 ml nước, đun sôi rồi hạ lửa nhỏ, vớt bọt.",
+      "Ninh khoảng 40 phút đến khi hạt nở mềm nhưng còn nguyên; nếu nước cạn, thêm một ít nước sôi.",
+      "Thêm đường và một nhúm muối, khuấy nhẹ, nấu thêm 10 phút cho đậu thấm ngọt.",
+      "Đun ấm nước cốt dừa với phần muối còn lại ở lửa nhỏ, khuấy đều, không đun sôi lâu vì nước cốt dừa dễ tách dầu.",
+      "Múc chè ra chén, rưới nước cốt dừa; dùng nóng, hoặc để nguội rồi cho vào ngăn mát."
+    ]
+  },
+  "sua-chua-nep-cam": {
+    "description": "Nếp cẩm nấu dẻo, ngọt nhẹ, để nguội rồi ăn cùng sữa chua mát lạnh; vị chua ngọt hài hòa, hợp làm bữa phụ.",
+    "instructions": [
+      "Vo sạch nếp cẩm, ngâm trong nước khoảng 6 giờ cho hạt mềm, rồi vo lại và để ráo.",
+      "Cho nếp cẩm vào nồi với 300 ml nước, đun sôi rồi hạ lửa nhỏ.",
+      "Nấu khoảng 35 phút, cứ 5 phút khuấy một lần để không bén đáy, đến khi hạt chín mềm và hỗn hợp sánh lại; nếu cạn nước sớm, thêm một ít nước sôi.",
+      "Thêm đường, khuấy tan, nấu thêm 2 phút rồi tắt bếp.",
+      "Để nếp cẩm nguội hẳn, cho vào hộp kín và cất ngăn mát.",
+      "Khi ăn, múc nếp cẩm ra ly, thêm sữa chua lên trên, khuấy nhẹ và dùng lạnh."
+    ]
+  },
+  "sinh-to-bo": {
+    "description": "Sinh tố bơ xay cùng sữa tươi, chút sữa đặc và đá, béo mịn, mát lạnh; bữa phụ nhanh, nhiều chất xơ từ quả bơ.",
+    "instructions": [
+      "Chọn quả bơ chín vừa, ấn nhẹ thấy hơi mềm; rửa sạch, bổ đôi theo chiều dọc và bỏ hạt.",
+      "Dùng thìa nạo lấy phần thịt bơ, tránh nạo sát vỏ vì phần này có vị đắng.",
+      "Cho thịt bơ, sữa tươi, sữa đặc và đá viên vào máy xay.",
+      "Xay ở tốc độ cao 40–60 giây đến khi hỗn hợp mịn, không còn đá vụn; nếu quá đặc, dừng máy khuấy đều rồi xay thêm vài giây.",
+      "Rót ra ly và dùng ngay để bơ không bị thâm và không tách nước; không nên xay sẵn rồi để lâu."
+    ]
+  },
+  "khoai-lang-luoc": {
+    "description": "Khoai lang luộc nguyên vỏ, ruột bùi ngọt, nhiều chất xơ; bữa phụ thuần chay đơn giản, dễ chuẩn bị trước và mang theo.",
+    "instructions": [
+      "Chọn củ khoai lang chắc, vỏ không bị sùng; rửa sạch đất bằng bàn chải, cắt bỏ hai đầu và giữ nguyên vỏ.",
+      "Nếu củ to, cắt đôi để khoai chín đều.",
+      "Cho khoai vào nồi, đổ nước ngập khoai và thêm một nhúm muối.",
+      "Đun sôi rồi hạ lửa vừa, đậy nắp luộc 20–25 phút đến khi xiên tăm vào giữa củ thấy mềm.",
+      "Chắt bỏ nước, để khoai trong nồi thêm 2 phút cho ráo mặt vỏ.",
+      "Dùng khi còn ấm; khoai đã nguội cho vào hộp kín, bảo quản ngăn mát và dùng trong ngày."
+    ]
+  }
+}
