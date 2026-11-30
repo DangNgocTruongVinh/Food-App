@@ -6,7 +6,7 @@ import {
   validateRecipeForm, violationsByRow, type RecipeFormValues,
 } from "./admin-recipes.logic";
 import { hasWeeklyActivity, statsCards, weekLabel } from "./admin-stats.logic";
-import { AUDIT_ACTION_LABELS, auditDetails, postVisibilityConfirmText } from "./admin-people.logic";
+import { AI_REVIEW_SKIP_LABELS, AUDIT_ACTION_LABELS, auditDetails, postVisibilityConfirmText } from "./admin-people.logic";
 
 const detail: AdminRecipeDetail = {
   id: "recipe-a", slug: "dau-hu-sot", name: "Đậu hũ sốt", description: "Món chay", instructions: ["Chiên đậu", "Rưới sốt"],
@@ -164,5 +164,14 @@ describe("moderation: hide/show a post and member-recipe audit entries", () => {
     expect([AUDIT_ACTION_LABELS.POST_HIDE, AUDIT_ACTION_LABELS.POST_SHOW, AUDIT_ACTION_LABELS.POST_PROMOTE])
       .toEqual(["Ẩn bài viết", "Hiện lại bài viết", "Chuyển thành công thức"]);
     expect(auditDetails({ action: "POST_PROMOTE", details: { recipeName: "Canh chua tôm" } })).toBe("Thêm vào thư viện: Canh chua tôm");
+  });
+});
+
+// Bộ lọc "Chưa kiểm" ở trang Kiểm duyệt: mỗi lý do (enum AiReviewSkipReason ở backend) có nhãn tiếng Việt.
+describe("AI_REVIEW_SKIP_LABELS", () => {
+  it("đủ 4 lý do, nhãn tiếng Việt", () => {
+    expect(Object.keys(AI_REVIEW_SKIP_LABELS).sort()).toEqual(["KHONG_CAU_HINH", "LOI", "MOT_PHAN", "QUA_GIO"]);
+    expect(AI_REVIEW_SKIP_LABELS.QUA_GIO).toBe("kiểm duyệt AI quá giờ");
+    expect(AI_REVIEW_SKIP_LABELS.MOT_PHAN).toContain("liên quan ăn uống");
   });
 });

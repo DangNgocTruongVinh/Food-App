@@ -8,7 +8,9 @@ import PostImages from "../../components/community/PostImages";
 import RecipeAttachmentCard from "../../components/community/RecipeAttachmentCard";
 import { Button, ButtonLink, Card, ChoiceGroup, EmptyState, ErrorState, LoadingState, Skeleton, Tag, Toast, useConfirm } from "../../components/ui";
 import type { ModerationFilter, ModerationPost } from "../../features/admin/admin.api";
-import { deleteCommentConfirmText, deletePostConfirmText, postVisibilityConfirmText, vietnamTime } from "../../features/admin/admin-people.logic";
+import {
+  AI_REVIEW_SKIP_LABELS, deleteCommentConfirmText, deletePostConfirmText, postVisibilityConfirmText, vietnamTime,
+} from "../../features/admin/admin-people.logic";
 import { adminMutations, adminQueries, invalidateAdminQueries } from "../../features/admin/admin.queries";
 import { communityRelativeTime } from "../../features/community/community.logic";
 
@@ -22,8 +24,14 @@ function Time({ value }: { value: string }) {
  * /admin/moderation: bài mới nhất (tác giả, thời gian thật, nội dung, ảnh, công thức, lượt thích, bình luận); ẩn/hiện hoặc xóa bài,
  * xóa bình luận; bài có công thức tự viết: "Chuyển thành công thức" (mở form tạo món điền sẵn).
  * Lọc "AI đánh dấu": bài AI cho là nghi vấn đang chờ duyệt, kèm lý do; "Duyệt bài" hoặc "Ẩn bài" (ghi nhật ký). AI không xóa bài.
+ * Lọc "Chưa kiểm": bài đăng khi AI lỗi/quá giờ/chưa cấu hình, kèm lý do; máy chủ tự kiểm lại mỗi 15 phút.
  */
-const FILTER_OPTIONS: ReadonlyArray<readonly [ModerationFilter, string]> = [["all", "Tất cả bài"], ["ai", "AI đánh dấu"]];
+const FILTER_OPTIONS: ReadonlyArray<readonly [ModerationFilter, string]> = [["all", "Tất cả bài"], ["ai", "AI đánh dấu"], ["skipped", "Chưa kiểm"]];
+const EMPTY_MESSAGES: Record<ModerationFilter, string> = {
+  all: "Cộng đồng chưa có bài viết nào để kiểm duyệt.",
+  ai: "Không có bài nào AI đánh dấu đang chờ duyệt.",
+  skipped: "Không có bài nào AI chưa kiểm.",
+};
 export default function AdminModerationPage() {
   const queryClient = useQueryClient();
   const confirm = useConfirm();
@@ -88,7 +96,7 @@ export default function AdminModerationPage() {
       ) : list.isError || !data ? (
         <ErrorState message="Chưa tải được bài viết." onRetry={() => void list.refetch()} retrying={list.isFetching} />
       ) : !data.items.length ? (
-        <Card><EmptyState message={filter === "ai" ? "Không có bài nào AI đánh dấu đang chờ duyệt." : "Cộng đồng chưa có bài viết nào để kiểm duyệt."} /></Card>
+        <Card><EmptyState message={EMPTY_MESSAGES[filter]} /></Card>
       ) : (
         <>
           <ol className="ad-posts">
@@ -142,6 +150,11 @@ export default function AdminModerationPage() {
                   {post.pendingReview ? (
                     <p className="ad-sub"><Tag>AI đánh dấu</Tag> Chờ duyệt: {post.aiReviewReason ?? "không rõ lý do"}. Người khác chưa thấy bài này.</p>
                   ) : post.aiReviewReason && <p className="ad-sub">AI từng đánh dấu: {post.aiReviewReason}</p>}
+                  {post.aiReviewSkipReason && (
+                    <p className="ad-sub">
+                      <Tag>Chưa kiểm</Tag> AI chưa kiểm duyệt đủ: {AI_REVIEW_SKIP_LABELS[post.aiReviewSkipReason]}. Máy chủ sẽ tự kiểm lại.
+                    </p>
+                  )}
                   {post.content ? <p className="ad-post__content">{post.content}</p> : <p className="ad-sub">Bài không có chữ.</p>}
                   <PostImages images={post.images} authorName={post.author.name} />
                   {post.recipe && <RecipeAttachmentCard recipe={post.recipe} />}

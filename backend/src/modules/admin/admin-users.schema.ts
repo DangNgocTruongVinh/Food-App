@@ -17,7 +17,7 @@ export const setUserLockSchema = z.object({
 });
 
 export const listModerationPostsSchema = z.object({
-  body: empty, params: empty, query: z.object({ page, pageSize, filter: z.enum(["all", "ai"]).default("all") }),
+  body: empty, params: empty, query: z.object({ page, pageSize, filter: z.enum(["all", "ai", "skipped"]).default("all") }),
 });
 export const reviewPostSchema = z.object({
   body: z.object({ decision: z.enum(["approve", "hide"]) }).strict(),

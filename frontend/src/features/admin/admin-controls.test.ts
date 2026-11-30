@@ -45,6 +45,8 @@ const CONTROLS: Record<string, string[]> = {
     "Chuyển thành công thức", "\"Ẩn bài\"", "\"Hiện lại bài\"", "fromPost",
     // AI kiểm duyệt (giai-doan-ai): lọc bài AI đánh dấu, lý do, Duyệt/Ẩn.
     "AI đánh dấu", "Duyệt bài", "`Duyệt bài của ${post.author.name}`", "`Ẩn bài AI đánh dấu của ${post.author.name}`", "aiReviewReason",
+    // Bài AI chưa kiểm đủ (lỗi, quá giờ, chưa cấu hình): bộ lọc "Chưa kiểm" và lý do.
+    "\"Chưa kiểm\"", "aiReviewSkipReason", "AI_REVIEW_SKIP_LABELS",
   ],
   "Nhật ký": ["Nhật ký thao tác", "Phân trang nhật ký", "Chưa có thao tác quản trị nào."],
   "phân trang chung": ["Trang trước", "Trang sau"],

@@ -98,6 +98,9 @@ export type ModerationPost = {
   pendingReview: boolean;
   /** Lý do AI đánh dấu (giữ lại sau khi duyệt). */
   aiReviewReason: string | null;
+  /** Khác null: AI chưa kiểm duyệt đủ bài lúc đăng/sửa; tác vụ 15 phút sẽ kiểm lại. */
+  aiReviewSkippedAt: string | null;
+  aiReviewSkipReason: AiReviewSkipReason | null;
   /** Món trong thư viện đã tạo từ công thức tự viết ("Chuyển thành công thức"). */
   promotedRecipe: { id: string; name: string } | null;
 };
@@ -123,7 +126,9 @@ export async function setAdminUserLock({ id, locked }: { id: string; locked: boo
   return (await api.patch<{ id: string; lockedAt: string | null; locked: boolean }>(`/admin/users/${id}/lock`, { locked })).data;
 }
 
-export type ModerationFilter = "all" | "ai";
+export type ModerationFilter = "all" | "ai" | "skipped";
+/** Vì sao AI chưa kiểm duyệt đủ một bài (enum AiReviewSkipReason ở backend). */
+export type AiReviewSkipReason = "KHONG_CAU_HINH" | "LOI" | "QUA_GIO" | "MOT_PHAN";
 export type ModerationQuery = { page: number; pageSize: number; filter: ModerationFilter };
 
 export async function listModerationPosts(query: ModerationQuery) {

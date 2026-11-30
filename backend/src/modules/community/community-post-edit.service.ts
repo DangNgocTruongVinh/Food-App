@@ -22,7 +22,8 @@ export async function updateCommunityPost(authorId: string, postId: string, { co
   if (!post || post.authorId !== authorId) throw new HttpError(404, POST_NOT_FOUND);
   if (memberRecipe && post.recipeId) throw new HttpError(422, "Bài đã đính kèm món có sẵn nên không thêm công thức tự viết được.");
   if (!content && !memberRecipe && !post.recipeId && !post._count.images) throw new HttpError(422, EMPTY_POST_MESSAGE);
-  // Sửa bài cũng qua AI kiểm duyệt: nghi vấn → chờ duyệt lại; sạch → bỏ chờ duyệt; không kiểm được → giữ nguyên trạng thái.
+  // Sửa bài cũng qua AI kiểm duyệt: nghi vấn → chờ duyệt lại; sạch → bỏ chờ duyệt; không kiểm được → giữ nguyên trạng thái chờ duyệt,
+  // đặt dấu "chưa kiểm" để tác vụ kiểm duyệt lại chạy lại.
   const review = await reviewCommunityPost({ text: reviewTextOf(content, memberRecipe), imageUrls: post.images.map((image) => image.url) });
   const [updated, allergies] = await Promise.all([prisma.communityPost.update({
     where: { id: postId },

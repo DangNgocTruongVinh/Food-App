@@ -66,7 +66,7 @@ beforeEach(() => {
   mocks.findRecipes.mockResolvedValue([]);
   mocks.auditCreate.mockResolvedValue({ id: "log" });
   mocks.transaction.mockImplementation(tx.run);
-  mocks.review.mockResolvedValue(null);
+  mocks.review.mockResolvedValue({ flagged: false, reason: null, skipped: null });
   mocks.countPosts.mockResolvedValue(0);
 });
 
@@ -102,7 +102,7 @@ describe("posting and editing a member recipe", () => {
       method: "POST", token: token(), body: { content: "", memberRecipe: JSON.stringify(memberRecipe) },
     });
     expect(response.status).toBe(201);
-    expect(mocks.createPost.mock.calls[0][0].data).toEqual({ authorId: userId, content: "", recipeId: null, memberRecipe });
+    expect(mocks.createPost.mock.calls[0][0].data).toEqual({ authorId: userId, content: "", recipeId: null, memberRecipe, ...CLEAN_REVIEW });
     expect(mocks.createRecipe).not.toHaveBeenCalled();
     expect(response.body).toMatchObject({ memberRecipe, memberRecipeAllergens: [], hidden: false });
   });
@@ -137,7 +137,7 @@ describe("posting and editing a member recipe", () => {
     mocks.findPost.mockResolvedValue({ authorId: userId, recipeId: null, images: [], _count: { images: 0 } });
     const ok = await request(community, `/api/community/${postId}`, { method: "PATCH", token: token(), body: { content: "Mới", memberRecipe } });
     expect(ok.status).toBe(200);
-    expect(mocks.updatePost.mock.calls[0][0].data).toEqual({ content: "Mới", memberRecipe });
+    expect(mocks.updatePost.mock.calls[0][0].data).toEqual({ content: "Mới", memberRecipe, ...CLEAN_REVIEW });
     const empty = await request(community, `/api/community/${postId}`, { method: "PATCH", token: token(), body: { content: "", memberRecipe: null } });
     expect(empty.status).toBe(422);
     mocks.findPost.mockResolvedValue({ authorId: userId, recipeId, images: [], _count: { images: 0 } });
@@ -204,9 +204,12 @@ describe("Admin: hide a post, turn a member recipe into a library recipe", () =>
   });
 });
 
+/** Dữ liệu ghi khi AI kiểm đủ và bài sạch: bỏ chờ duyệt và dấu chưa kiểm. */
+const CLEAN_REVIEW = { pendingReviewAt: null, aiReviewReason: null, aiReviewSkippedAt: null, aiReviewSkipReason: null };
+
 describe("AI kiểm duyệt bài (phản hồi giả lập)", () => {
   const asAdmin = () => vi.mocked(getAccountStatus).mockResolvedValue({ role: "ADMIN", lockedAt: null });
-  const flagged = { flagged: true, reason: "Có thể không liên quan ăn uống: Quảng cáo." };
+  const flagged = { flagged: true, reason: "Có thể không liên quan ăn uống: Quảng cáo.", skipped: null };
 
   it("bài nghi vấn → lưu chờ duyệt kèm lý do AI; tác giả thấy pendingReview, không thấy lý do", async () => {
     mocks.review.mockResolvedValue(flagged);
@@ -222,13 +225,33 @@ describe("AI kiểm duyệt bài (phản hồi giả lập)", () => {
     expect(response.body).not.toHaveProperty("pendingReviewAt");
   });
 
-  it("bài sạch hoặc AI không kiểm được → đăng ngay, không có trường chờ duyệt", async () => {
-    for (const review of [{ flagged: false, reason: null }, null]) {
-      mocks.createPost.mockClear();
-      mocks.review.mockResolvedValue(review);
-      await request(community, "/api/community", { method: "POST", token: token(), body: { content: "Canh chua" } });
-      expect(mocks.createPost.mock.calls[0][0].data).toEqual({ authorId: userId, content: "Canh chua", recipeId: null });
-    }
+  it("bài sạch → đăng ngay, không chờ duyệt, không dấu chưa kiểm", async () => {
+    await request(community, "/api/community", { method: "POST", token: token(), body: { content: "Canh chua" } });
+    expect(mocks.createPost.mock.calls[0][0].data).toEqual({ authorId: userId, content: "Canh chua", recipeId: null, ...CLEAN_REVIEW });
+  });
+
+  it.each(["KHONG_CAU_HINH", "LOI", "QUA_GIO", "MOT_PHAN"] as const)(
+    "AI chưa kiểm đủ (%s) → vẫn đăng ngay (không chờ duyệt), mang dấu chưa kiểm đúng lý do; tác giả không thấy dấu", async (skipped) => {
+      mocks.review.mockResolvedValue({ flagged: false, reason: null, skipped });
+      mocks.createPost.mockResolvedValue(feedRow({ aiReviewSkippedAt: new Date(), aiReviewSkipReason: skipped }));
+      const response = await request(community, "/api/community", { method: "POST", token: token(), body: { content: "Canh chua" } });
+      expect(response.status).toBe(201);
+      expect(mocks.createPost.mock.calls[0][0].data).toEqual({
+        authorId: userId, content: "Canh chua", recipeId: null, aiReviewSkippedAt: expect.any(Date), aiReviewSkipReason: skipped,
+      });
+      expect(response.body).toMatchObject({ pendingReview: false });
+      expect(response.body).not.toHaveProperty("aiReviewSkippedAt");
+      expect(response.body).not.toHaveProperty("aiReviewSkipReason");
+    },
+  );
+
+  it("sửa bài khi AI lỗi → đặt dấu chưa kiểm, giữ nguyên trạng thái chờ duyệt đang có", async () => {
+    mocks.review.mockResolvedValue({ flagged: false, reason: null, skipped: "LOI" });
+    mocks.findPost.mockResolvedValue({ authorId: userId, recipeId: null, images: [], _count: { images: 0 } });
+    await request(community, `/api/community/${postId}`, { method: "PATCH", token: token(), body: { content: "Mới", memberRecipe: null } });
+    const data = mocks.updatePost.mock.calls[0][0].data;
+    expect(data).toMatchObject({ aiReviewSkippedAt: expect.any(Date), aiReviewSkipReason: "LOI" });
+    expect(data).not.toHaveProperty("pendingReviewAt");
   });
 
   it("sửa bài thành nội dung nghi vấn → chờ duyệt lại (kiểm cả ảnh đang có)", async () => {
@@ -247,6 +270,22 @@ describe("AI kiểm duyệt bài (phản hồi giả lập)", () => {
     expect(response.status).toBe(200);
     expect(mocks.findPosts.mock.calls[0][0].where).toEqual({ pendingReviewAt: { not: null } });
     expect(response.body.items[0]).toMatchObject({ pendingReview: true, aiReviewReason: flagged.reason });
+  });
+
+  it("Admin lọc 'Chưa kiểm': chỉ bài AI chưa kiểm đủ, kèm lý do", async () => {
+    asAdmin();
+    const skippedAt = new Date("2026-11-29T08:00:00.000Z");
+    mocks.countPosts.mockResolvedValue(1);
+    mocks.findPosts.mockResolvedValue([{ ...feedRow({ aiReviewSkippedAt: skippedAt, aiReviewSkipReason: "QUA_GIO" }), author: { id: otherId, name: "Linh", email: "l@n.vn" } }]);
+    const response = await request(admin, "/api/admin/community/posts?filter=skipped", { token: token() });
+    expect(response.status).toBe(200);
+    expect(mocks.findPosts.mock.calls[0][0].where).toEqual({ aiReviewSkippedAt: { not: null } });
+    expect(mocks.countPosts.mock.calls[0][0].where).toEqual({ aiReviewSkippedAt: { not: null } });
+    expect(response.body.items[0]).toMatchObject({ aiReviewSkippedAt: skippedAt.toISOString(), aiReviewSkipReason: "QUA_GIO", pendingReview: false });
+    // Bộ lọc cũ giữ nguyên
+    expect((await request(admin, "/api/admin/community/posts?filter=all", { token: token() })).status).toBe(200);
+    expect(mocks.findPosts.mock.calls[1][0].where).toEqual({});
+    expect((await request(admin, "/api/admin/community/posts?filter=khac", { token: token() })).status).toBe(422);
   });
 
   it.each([

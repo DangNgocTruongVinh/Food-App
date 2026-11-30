@@ -205,7 +205,7 @@ describe("Community HTTP contract (mock Prisma, no database)", () => {
       comments: [],
     });
     expect(mocks.createPost).toHaveBeenCalledWith({
-      data: { authorId: userId, content: "Bữa trưa", recipeId: null },
+      data: { authorId: userId, content: "Bữa trưa", recipeId: null, aiReviewSkippedAt: expect.any(Date), aiReviewSkipReason: "KHONG_CAU_HINH" },
       include: {
         author: { select: { id: true, name: true, isSample: true } }, recipe: { select: recipeSelect }, promotedRecipe: promotedSelect, images: imagesSelect,
       },
@@ -231,7 +231,7 @@ describe("Community HTTP contract (mock Prisma, no database)", () => {
     expect(response.body.recipe).toEqual(recipeResponse);
     expect(mocks.findRecipe).toHaveBeenCalledWith({ where: { id: recipeId }, select: { id: true, hiddenAt: true, deletedAt: true } });
     expect(mocks.createPost).toHaveBeenCalledWith({
-      data: { authorId: userId, content: "Món tối nay", recipeId },
+      data: { authorId: userId, content: "Món tối nay", recipeId, aiReviewSkippedAt: expect.any(Date), aiReviewSkipReason: "KHONG_CAU_HINH" },
       include: {
         author: { select: { id: true, name: true, isSample: true } }, recipe: { select: recipeSelect }, promotedRecipe: promotedSelect, images: imagesSelect,
       },
@@ -244,7 +244,9 @@ describe("Community HTTP contract (mock Prisma, no database)", () => {
   ])("allows a recipe-only post (%s) and stores empty content", async (_name, body) => {
     const response = await request(app, "/api/community", { method: "POST", token: token(), body });
     expect(response.status).toBe(201);
-    expect(mocks.createPost.mock.calls[0][0].data).toEqual({ authorId: userId, content: "", recipeId });
+    expect(mocks.createPost.mock.calls[0][0].data).toEqual({
+      authorId: userId, content: "", recipeId, aiReviewSkippedAt: expect.any(Date), aiReviewSkipReason: "KHONG_CAU_HINH", // test không có OpenAI
+    });
   });
 
   it("rejects a hidden (discontinued) recipe without creating the post", async () => {

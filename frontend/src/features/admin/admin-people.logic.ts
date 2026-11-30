@@ -1,4 +1,4 @@
-import type { AdminUser, AuditAction, AuditLog, ModerationPost } from "./admin.api";
+import type { AdminUser, AiReviewSkipReason, AuditAction, AuditLog, ModerationPost } from "./admin.api";
 
 // Logic cho Người dùng, Kiểm duyệt, Nhật ký (UI-10). Giờ hiển thị theo giờ Việt Nam như backend thống kê.
 import { vietnamTime } from "../../utils/date";
@@ -61,6 +61,14 @@ export function deleteCommentConfirmText(comment: Pick<ModerationPost["comments"
 }
 
 // ---------- Nhật ký ----------
+
+/** Lý do bài "Chưa kiểm" (AI chưa kiểm duyệt đủ lúc đăng/sửa) trên trang Kiểm duyệt. */
+export const AI_REVIEW_SKIP_LABELS: Record<AiReviewSkipReason, string> = {
+  KHONG_CAU_HINH: "chưa cấu hình AI",
+  LOI: "dịch vụ kiểm duyệt AI lỗi",
+  QUA_GIO: "kiểm duyệt AI quá giờ",
+  MOT_PHAN: "chỉ kiểm được nội dung nhạy cảm, bước kiểm liên quan ăn uống lỗi",
+};
 
 export const AUDIT_ACTION_LABELS: Record<AuditAction, string> = {
   RECIPE_CREATE: "Tạo món", RECIPE_UPDATE: "Sửa món", RECIPE_HIDE: "Ẩn món", RECIPE_SHOW: "Hiện lại món", RECIPE_DELETE: "Xóa món", RECIPE_RESTORE: "Khôi phục món",
